@@ -1,0 +1,3 @@
+[toolchain]
+# The native shell builds on stable; only the wasm UI needs nightly.
+channel = "stable"

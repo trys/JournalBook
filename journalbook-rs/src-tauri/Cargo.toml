@@ -1,0 +1,19 @@
+[package]
+name = "journalbook-app"
+version = "0.1.0"
+description = "JournalBook — private, offline-first journal (desktop & mobile shell)"
+edition = "2024"
+
+# Separate workspace: this crate builds for the host / mobile targets,
+# while ../app builds for wasm32.
+[workspace]
+
+[lib]
+name = "journalbook_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

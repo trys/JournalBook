@@ -1,0 +1,9 @@
+/target/
+/dist/
+/node_modules/
+style/output.css
+src-tauri/target/
+src-tauri/gen/
+!Cargo.lock
+!src-tauri/Cargo.lock
+package-lock.json
