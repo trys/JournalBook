@@ -1,0 +1,4 @@
+[toolchain]
+# leptos_ui / icons (Rust/UI) enable leptos' `nightly` feature.
+channel = "nightly"
+targets = ["wasm32-unknown-unknown"]

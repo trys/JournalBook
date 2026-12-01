@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>JournalBook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3840A2" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link data-trunk rel="css" href="style/output.css" />
+    <link data-trunk rel="copy-dir" href="public/images" />
+    <link data-trunk rel="copy-file" href="public/favicon.ico" />
+    <link data-trunk rel="copy-file" href="public/manifest.json" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.json" />
+    <link data-trunk rel="rust" href="app/Cargo.toml" data-wasm-opt="z" />
+    <script>
+      // Apply the saved theme before first paint (no flash).
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('journalbook.settings') || '{}');
+          var t = s.theme || '';
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var h = document.documentElement;
+          h.dataset.theme = t;
+          if (t === 'dark') h.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

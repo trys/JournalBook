@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["app"]
+# The Tauri shell is its own workspace (host target), see src-tauri/Cargo.toml.
+exclude = ["src-tauri"]
+
+[workspace.dependencies]
+# Rust/UI (https://leptos.rust-ui.com) building blocks
+leptos_ui = "0.3"
+icons = { version = "0.18", features = ["leptos"] }
+tw_merge = { version = "0.1", features = ["variant"] }
+
+leptos = { version = "0.8", features = ["csr", "nightly"] }
+leptos_router = { version = "0.8", features = ["nightly"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "wasmbind", "std"] }
+console_error_panic_hook = "0.1"
+js-sys = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+strum = { version = "0.27", features = ["derive"] }
+uuid = { version = "1", features = ["v4", "js"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+  "Blob", "BlobPropertyBag", "Document", "Element", "File", "FileList", "HtmlAnchorElement",
+  "HtmlElement", "HtmlInputElement", "HtmlTextAreaElement", "MediaQueryList", "MediaQueryListEvent",
+  "Storage", "Url", "Window", "VisibilityState",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

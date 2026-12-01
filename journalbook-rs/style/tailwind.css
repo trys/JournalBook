@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../app/src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Rust/UI design tokens, tuned to the original JournalBook palette.   */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --bottom__nav__height: 4rem;
+  --radius: 0.5rem;
+
+  --background: #ffffff;
+  --foreground: #444444;
+  --heading: #1e2357;
+  --card: #ffffff;
+  --card-foreground: #444444;
+  --popover: #ffffff;
+  --popover-foreground: #444444;
+  --primary: #3840a2;
+  --primary-foreground: #ffffff;
+  --secondary: rgb(222, 222, 233);
+  --secondary-foreground: #2a2f63;
+  --muted: rgba(0, 0, 0, 0.05);
+  --muted-foreground: #6b6f80;
+  --accent: #d2dfec;
+  --accent-foreground: #1e2357;
+  --destructive: rgb(190, 31, 31);
+  --destructive-foreground: #ffffff;
+  --border: #dddddd;
+  --input: #d6d8e2;
+  --ring: #5a88c2;
+
+  --header-one: #3840a2;
+  --header-two: #5a88c2;
+  --traverse: #4951a3;
+  --count: #4451b1;
+  --panel-peach: linear-gradient(#f9968d, #d9766d);
+  --panel-purple: linear-gradient(#574b90, #372b70);
+  --panel-rose: linear-gradient(#c44569, #a42549);
+}
+
+[data-theme="dark"] {
+  --background: rgb(19, 20, 32);
+  --foreground: #eeeeee;
+  --heading: #eeeeee;
+  --card: rgb(28, 30, 46);
+  --card-foreground: #eeeeee;
+  --popover: rgb(28, 30, 46);
+  --popover-foreground: #eeeeee;
+  --primary: #5b49b0;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.1);
+  --secondary-foreground: #eeeeee;
+  --muted: rgba(105, 119, 136, 0.15);
+  --muted-foreground: #a6a8b8;
+  --accent: rgba(255, 255, 255, 0.1);
+  --accent-foreground: #ffffff;
+  --border: #3a3b4c;
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #8a7ad6;
+  --header-one: rgba(54, 54, 70, 0.9);
+  --header-two: rgba(54, 54, 70, 0.9);
+  --traverse: #ffffff;
+  --count: #2d2e45;
+}
+
+[data-theme="rose"] {
+  --heading: #6f1e51;
+  --primary: #ed4c67;
+  --secondary: #f3e1ec;
+  --secondary-foreground: #6f1e51;
+  --accent: #f3e1ec;
+  --accent-foreground: #6f1e51;
+  --ring: #cf6a87;
+  --header-one: #c44569;
+  --header-two: #cf6a87;
+  --traverse: #b53471;
+  --count: #ed4c67;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-traverse: var(--traverse);
+  --color-count: var(--count);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji";
+  }
+  h1,
+  h2 {
+    @apply text-heading;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  select {
+    @apply border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-3 text-base shadow-xs outline-none md:text-sm focus-visible:ring-2 focus-visible:ring-ring/50;
+  }
+  select option {
+    @apply bg-popover text-popover-foreground;
+  }
+  input[type="range"] {
+    accent-color: var(--primary);
+  }
+  [data-theme="dark"] img.illustration {
+    filter: saturate(20%);
+  }
+  [data-theme="rose"] img.illustration {
+    filter: hue-rotate(55deg) saturate(80%);
+  }
+}
+
+/* Angled two-tone header from the original design */
+.jb-header {
+  padding-top: env(safe-area-inset-top);
+}
+.jb-header::before,
+.jb-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 120%;
+  height: 130%;
+  left: 50%;
+  transform-origin: 0 50%;
+  opacity: 0.85;
+  z-index: -1;
+  pointer-events: none;
+}
+.jb-header::after {
+  background: var(--header-one);
+  transform: rotate(-3deg) translateX(-50%) translateY(-20%);
+}
+.jb-header::before {
+  background: var(--header-two);
+  transform: rotate(3deg) translateX(-50%) translateY(-20%);
+}
+@media (min-width: 640px) {
+  .jb-header::after {
+    transform: rotate(-1.5deg) translateX(-50%) translateY(-20%);
+  }
+  .jb-header::before {
+    transform: rotate(1.5deg) translateX(-50%) translateY(-20%);
+  }
+}
+
+/* Entrance animation (respects the Animation setting) */
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+html:not([data-reduce-motion="true"]) .lift-children > * {
+  animation: lift 600ms both;
+}
+.lift-children > :nth-child(2) { animation-delay: 120ms; }
+.lift-children > :nth-child(3) { animation-delay: 240ms; }
+.lift-children > :nth-child(4) { animation-delay: 360ms; }
+.lift-children > :nth-child(5) { animation-delay: 480ms; }
+.lift-children > :nth-child(n + 6) { animation-delay: 600ms; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion="false"]) .lift-children > * {
+    animation: none;
+  }
+}
+
+/* Mobile bottom nav spacing */
+@utility bottom__safe {
+  padding-bottom: calc(var(--bottom__nav__height) + env(safe-area-inset-bottom));
+  @media (min-width: 640px) {
+    padding-bottom: 2rem;
+  }
+}

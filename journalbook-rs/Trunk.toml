@@ -1,0 +1,16 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+[watch]
+ignore = ["src-tauri", "style/output.css", "node_modules"]
+
+[serve]
+port = 1420
+open = false
+
+# Tailwind v4 (scans app/src/**/*.rs for classes)
+[[hooks]]
+stage = "pre_build"
+command = "npx"
+command_arguments = ["@tailwindcss/cli", "-i", "style/tailwind.css", "-o", "style/output.css", "--minify"]
